@@ -139,11 +139,14 @@ Inventory-Management-System/
 │   │   ├── rollRoutes.js
 │   │   ├── transactionRoutes.js
 │   │   └── vendorRoutes.js
+│   ├── .env.example
 │   ├── package.json
+│   ├── railway.json
 │   ├── seed.js
 │   └── server.js
 ├── frontend/
 │   ├── public/
+│   │   ├── _redirects
 │   │   ├── favicon.svg
 │   │   ├── icons.svg
 │   │   ├── robots.txt
@@ -179,8 +182,10 @@ Inventory-Management-System/
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
+├── .gitignore
 ├── AI_DOCUMENTATION.md
 ├── Inventory Mgmt PRD.pdf
+├── netlify.toml
 ├── PRESENTATION_SCRIPT.md
 ├── README.md
 ├── STUDY_GUIDE.md
@@ -197,16 +202,22 @@ Inventory-Management-System/
 - **MongoDB Community Server** running locally on port `27017` (or a MongoDB Atlas URI)
 
 ### Optional Environment Variables
-Create `backend/.env` if you want to override defaults:
+See `backend/.env.example` and create `backend/.env` if you want to override defaults:
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/motobond_inventory
+CORS_ORIGINS=http://localhost:5173
 ```
 
-Create `frontend/.env` if deploying the API to a different host:
+Create `frontend/.env` if pointing the frontend to a deployed API:
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
+
+### Cloud Deployment (MongoDB Atlas + Railway + Netlify)
+- **Database**: MongoDB Atlas (`Cluster0`, database `motobond_inventory`), with Network Access (`0.0.0.0/0`) enabled for cloud hosts.
+- **Backend (Railway)**: Root Directory `/backend`, configured via `backend/railway.json`, with `MONGO_URI` and `CORS_ORIGINS` (`https://inventory-management-aarthi.netlify.app`). Live health check: `/api/health`.
+- **Frontend (Netlify)**: Configured via `netlify.toml` (`base = "frontend"`, `command = "npm run build"`, `publish = "dist"`, plus SPA fallback `/* -> /index.html 200` and `frontend/public/_redirects`), with `VITE_API_URL` set to `https://<your-railway-domain>/api`.
 
 ---
 
