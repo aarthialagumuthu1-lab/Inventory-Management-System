@@ -245,8 +245,9 @@ function build210Products() {
 
 async function seedDatabase() {
   try {
-    await mongoose.connect(MONGO_URI);
-    console.log("Connected to MongoDB for seeding:", MONGO_URI);
+    const safeUri = MONGO_URI.replace(/\/\/([^:]+):([^@]+)@/, "//$1:***@");
+    await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 });
+    console.log("Connected to MongoDB for seeding:", safeUri);
 
     await Promise.all([
       Product.deleteMany({}),
@@ -448,7 +449,8 @@ async function seedDatabase() {
     await mongoose.disconnect();
     process.exit(0);
   } catch (error) {
-    console.error("Seeding failed:", error);
+    console.error("Seeding failed:", error.message || error);
+    await mongoose.disconnect().catch(() => {});
     process.exit(1);
   }
 }
