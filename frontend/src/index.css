@@ -1,0 +1,101 @@
+:root {
+  --bg: #f5f7fb;
+  --on-bg: #0b1324;
+  --primary: #3525cd;
+  --primary-container: #4f46e5;
+  --secondary: #1d4ed8;
+  --tertiary: #51339e;
+  --tertiary-container: #694db7;
+  --sapphire-cta: #1d4ed8;
+  --indigo-cta: #4f46e5;
+  --amber-start: #f59e0b;
+  --amber-end: #d97706;
+  --aurora-cyan: #38bdf8;
+  --aurora-indigo: #6366f1;
+  --aurora-orchid: #a78bfa;
+  --aurora-amber: #fbbf24;
+
+  --surface: #f5f7fb;
+  --surface-bright: #ffffff;
+  --surface-low: #eff4ff;
+  --surface-mid: #e6eeff;
+  --surface-high: #dce9ff;
+  --surface-dim: #ccdbf3;
+  --on-surface: #0b1324;
+  --on-surface-variant: #475569;
+  --outline: #777587;
+  --outline-variant: #c7c4d8;
+
+  --success: #006c4a;
+  --success-container: #85f8c4;
+  --on-success-container: #002114;
+  --warning: #904d00;
+  --warning-container: #ffdcc3;
+  --on-warning-container: #2f1500;
+  --error: #bf0715;
+  --error-container: #ffdad6;
+  --on-error-container: #93000b;
+  --inverse-on-surface: #eaf1ff;
+
+  --radius-sm: 6px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--on-bg);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
